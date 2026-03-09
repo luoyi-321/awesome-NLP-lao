@@ -63,27 +63,36 @@ print(words)
 
 ### ຂັ້ນຕອນທີ 4: ລອງ POS Tagging (ລະບຸປະເພດຄຳ)
 ```python
+from laonlp.tokenize import word_tokenize
 from laonlp import pos_tag
 
 text = "ຂ້ອຍກິນເຂົ້າ"
-result = pos_tag(text)
+# ຕ້ອງຕັດຄຳກ່ອນ ແລ້ວຈຶ່ງສົ່ງໃຫ້ pos_tag
+words = word_tokenize(text)
+result = pos_tag(words)
 print(result)
-# ຜົນໄດ້ຮັບ: [('ຂ້ອຍ', 'PRN'), ('ກິນ', 'V'), ('ເຂົ້າ', 'N')]
-# PRN = ຄຳສັບພະນາມ, V = ຄຳກິລິຍາ, N = ຄຳນາມ
+# ຜົນໄດ້ຮັບ: [('ຂ້ອຍ', 'PRS'), ('ກິນເຂົ້າ', 'V')]
+# PRS = ຄຳສັບພະນາມ, V = ຄຳກິລິຍາ
 ```
+
+> ⚠️ **ໝາຍເຫດ:**
+> - `pos_tag()` ຕ້ອງການ list ຂອງຄຳ, ບໍ່ແມ່ນ string. ຖ້າສົ່ງ string ໂດຍກົງ ມັນຈະ tag ແຕ່ລະຕົວອັກສອນແຍກກັນ.
+> - ການຕັດຄຳ ແລະ POS tagging ຂອງ LaoNLP ຍັງມີຂໍ້ຈຳກັດ - ບາງຄັ້ງຕັດຄຳບໍ່ຖືກຕ້ອງ (ເຊັ່ນ "ກິນເຂົ້າ" ຄວນແຍກເປັນ "ກິນ" + "ເຂົ້າ") ເພາະເຄື່ອງມື NLP ພາສາລາວຍັງຢູ່ໃນຂັ້ນຕອນການພັດທະນາ.
 
 ---
 
 ## ເຄື່ອງມື Python
 
 ### LaoNLP - ເຄື່ອງມືຫຼັກ
-| ຟັງຊັນ | ຄຳອະທິບາຍ | ຕົວຢ່າງ |
-|--------|-----------|---------|
-| `word_tokenize()` | ຕັດຄຳ | ແຍກປະໂຫຍກເປັນຄຳ |
-| `syllable_tokenize()` | ຕັດພະຍາງ | ແຍກເປັນພະຍາງ |
-| `pos_tag()` | ລະບຸປະເພດຄຳ | ນາມ, ກິລິຍາ, ຄຳຂະຫຍາຍ |
-| `lao2thai()` | ແປລາວ→ໄທ | ຖອດຕົວອັກສອນ |
-| `thai2lao()` | ແປໄທ→ລາວ | ຖອດຕົວອັກສອນ |
+| ຟັງຊັນ | Import | ຄຳອະທິບາຍ |
+|--------|--------|-----------|
+| `word_tokenize()` | `from laonlp.tokenize import word_tokenize` | ຕັດຄຳ |
+| `syllable_tokenize()` | `from laonlp.tokenize import syllable_tokenize` | ຕັດພະຍາງ |
+| `pos_tag()` | `from laonlp import pos_tag` | ລະບຸປະເພດຄຳ (ຕ້ອງຕັດຄຳກ່ອນ) |
+| `lao2thai_script()` | `from laonlp.transliterate import lao2thai_script` | ຖອດຕົວອັກສອນ ລາວ→ໄທ (ບໍ່ແມ່ນແປ) |
+| `thai2lao_script()` | `from laonlp.transliterate import thai2lao_script` | ຖອດຕົວອັກສອນ ໄທ→ລາວ (ບໍ່ແມ່ນແປ) |
+
+> ⚠️ API ອາດປ່ຽນແປງຕາມເວີຊັນ. ກວດເບິ່ງ: `pip show laonlp`
 
 **ລິ້ງ:** [GitHub](https://github.com/wannaphong/laonlp) · [PyPI](https://pypi.org/project/laonlp/)
 
@@ -91,7 +100,6 @@ print(result)
 | ຊື່ | ຄຳອະທິບາຍ | ລິ້ງ |
 |-----|-----------|------|
 | **Chamkho** | ຕັດຄຳລາວ, ໄທ, ຂະແມ, ມຽນມາ | [GitHub](https://github.com/veer66/chamkho) |
-| **Whisper** | ຮັບຮູ້ສຽງລາວ (OpenAI) | [GitHub](https://github.com/openai/whisper) |
 | **ICU** | ປະມວນຜົນ Unicode ລາວ | [Website](https://icu.unicode.org/) |
 
 ---
@@ -167,18 +175,20 @@ print(word_tokenize("ນະຄອນຫຼວງວຽງຈັນ"))
 | **Microsoft Translator** | [microsoft.com/translator](https://www.microsoft.com/en-us/translator/) |
 | **Yandex Translate** | [translate.yandex.com](https://translate.yandex.com/) |
 
-### ການແປ ລາວ↔ໄທ ດ້ວຍ LaoNLP
+### ການຖອດຕົວອັກສອນ ລາວ↔ໄທ ດ້ວຍ LaoNLP
 ```python
-from laonlp.transliterate import lao2thai, thai2lao
+from laonlp.transliterate import lao2thai_script, thai2lao_script
 
 # ລາວ → ໄທ
-print(lao2thai("ສະບາຍດີ"))
-# สะบายดี
+print(lao2thai_script("ສະບາຍດີ"))
+# สะบาญดี
 
 # ໄທ → ລາວ
-print(thai2lao("สวัสดี"))
-# ສະວັດດີ
+print(thai2lao_script("สวัสดี"))
+# ສວັສດີ
 ```
+
+> ⚠️ **ໝາຍເຫດ:** ນີ້ແມ່ນການ **ຖອດຕົວອັກສອນ (Transliteration)** ບໍ່ແມ່ນການແປພາສາ. ມັນພຽງແຕ່ປ່ຽນຕົວໜັງສືຈາກລະບົບໜຶ່ງໄປອີກລະບົບໜຶ່ງ, ບໍ່ໄດ້ແປຄວາມໝາຍ.
 
 ---
 
